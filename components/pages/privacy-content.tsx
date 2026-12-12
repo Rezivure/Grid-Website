@@ -136,7 +136,7 @@ export function PrivacyContent() {
               borderRadius="full"
             >
               <Text fontSize="sm" fontWeight="semibold" color={textColor}>
-                Effective Date: May 26, 2026
+                Effective Date: December 12, 2026
               </Text>
             </Box>
           </Box>
@@ -182,12 +182,18 @@ export function PrivacyContent() {
                 <Text color={textColor} fontSize="md" lineHeight="tall">
                   Some accounts were set up using SMS verification, which we are phasing out in favor of passkeys. If your account uses SMS verification, we store the associated phone number solely to verify and secure that account — it is never shared with other users or third parties. You can delete your account and its associated data at any time.
                 </Text>
+                <Text fontWeight="bold" color={headingColor} mt={6} mb={3} fontSize="lg">
+                  Optional linked agents:
+                </Text>
+                <Text color={textColor} fontSize="md" lineHeight="tall">
+                  If you connect an agent, your homeserver stores your account identifier, the agent name and account identifier, the connection and room identifiers, creation and pairing-expiry times, and the connection and sharing status. It also processes pairing codes and credentials to establish the connection. These records let you approve, pause, and revoke access. The connection database does not contain location coordinates. Server operators can access connection metadata and message-routing metadata such as sender, room, and message time.
+                </Text>
               </Box>
             </Section>
 
-            <Section title="2. Information We DON'T Collect" icon={FiShield} headingColor={headingColor} iconColor={accentColor} borderColor={borderColor}>
+            <Section title="2. Location Data" icon={FiShield} headingColor={headingColor} iconColor={accentColor} borderColor={borderColor}>
               <Text mb={8} fontSize="md" color={textColor}>
-                Your privacy is our priority. Here's what we never see or store:
+                Your phone encrypts location updates before sending them through your homeserver.
               </Text>
               <Box
                 bg={useColorModeValue('red.50', 'red.950')}
@@ -200,7 +206,7 @@ export function PrivacyContent() {
                   Location Data:
                 </Text>
                 <Text color={textColor} fontSize="md" lineHeight="tall">
-                  Grid does not have access to your location data. Your location is collected locally on your device and shared only with individuals or groups that you select. All location data is encrypted on your device before being transmitted using the Matrix protocol, ensuring that only the intended recipient(s) can view your location.
+                  Your location is collected locally on your device and shared with the people, groups, or linked agents you authorize. Grid uses Matrix end-to-end encryption for location messages. Homeservers relay and store encrypted messages; the receiving devices decrypt them. The last location sent to an agent, shown in Linked agents, is stored locally on your phone.
                 </Text>
               </Box>
             </Section>
@@ -225,7 +231,7 @@ export function PrivacyContent() {
                   filter="blur(60px)"
                 />
               <Text fontSize="lg" color={textColor} lineHeight="tall" position="relative">
-                Your location data is encrypted on your device before it is transmitted using Matrix Synapse servers. This ensures that only the intended recipients can decrypt and view your location. Grid, Matrix Synapse, and any third parties involved cannot decrypt or view this data. We take every measure to ensure that your location-sharing remains private and secure.
+                Location messages are encrypted between your device and the receiving devices. The server does not decrypt location messages as part of delivering them. Authorized recipients, including an agent you connect, can read and retain the locations they receive. Encryption does not control what a recipient does with data after receiving it. Device security and the handling of encryption keys also affect these protections; encryption does not make a compromised device or service harmless.
               </Text>
               </Box>
             </Section>
@@ -331,6 +337,26 @@ export function PrivacyContent() {
               <Text fontSize={{ base: 'md', lg: 'lg' }} color={textColor} lineHeight="relaxed">
                 We take appropriate security measures to protect your personal information. All location data is encrypted end-to-end. While we strive to use commercially acceptable means to protect your data, no method of transmission over the Internet is 100% secure, and we cannot guarantee absolute security.
               </Text>
+            </Section>
+
+            <Section title="9. Linked Agents and AI Providers" icon={FiServer} headingColor={headingColor} iconColor={accentColor} borderColor={borderColor}>
+              <VStack align="start" spacing={6}>
+                <Text color={textColor} lineHeight="relaxed">
+                  Linking an agent is optional and requires your approval in Grid. While sharing is enabled, Grid sends your precise coordinates, location accuracy, and timestamps to the connected agent so it can provide location-aware assistance. Updates can continue while Grid is in the background, subject to your sharing settings, phone permissions, and connectivity. A compatible app and homeserver are required.
+                </Text>
+                <Text color={textColor} lineHeight="relaxed">
+                  The agent decrypts location updates on the device or service where it runs. If the agent uses a third-party AI provider, locations may be sent to that provider when the agent uses them. The agent operator and provider control their own use, retention, and deletion of those copies under their policies. Review those policies before connecting. Receiving an update through the Grid plugin does not itself call an AI model.
+                </Text>
+                <Text color={textColor} lineHeight="relaxed">
+                  All agents permitted to use the Grid plugin within the connected OpenClaw installation can access the shared location. Only connect an installation you trust. Grid's agent messages include coordinates, accuracy, and timestamps; they exclude battery information, speed, heading, and profile images.
+                </Text>
+                <Text color={textColor} lineHeight="relaxed">
+                  You can pause sharing or remove an agent in Settings → Linked agents. Removal blocks further sends on that phone and revokes the agent's access when your homeserver receives the request. Offline requests are retried when connectivity returns. Pausing or removing an agent cannot erase locations already received, copied, or retained by the agent or its AI provider.
+                </Text>
+                <Text color={textColor} lineHeight="relaxed">
+                  The server temporarily stores an encrypted copy of the agent's login credentials during pairing and clears that copy when pairing completes or expired setup is cleaned up. Connection records remain after removal to record the revoked state; removal is not automatic deletion of those records. To request deletion of connection records on Grid-operated servers, contact contact@mygrid.app. For another homeserver, contact its operator. Backups may retain earlier copies until they expire, and requests to delete copies held by an agent or AI provider must be directed to that recipient.
+                </Text>
+              </VStack>
             </Section>
 
             {/* Contact Section - Cleaner */}
