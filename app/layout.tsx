@@ -45,7 +45,6 @@ export default function Layout(props: { children: React.ReactNode }) {
           sizes="180x180"
           href="/static/brand/grid-app-icon-1024.png"
         />
-        <link rel="canonical" href={seoConfig.site.url} />
         <meta name="theme-color" content="#0E1115" />
         <meta name="application-name" content="Grid" />
         <meta name="apple-mobile-web-app-capable" content="yes" />

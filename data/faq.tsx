@@ -85,6 +85,19 @@ const faq = {
       ),
     },
     {
+      q: 'Can I share my location with an AI agent?',
+      a: (
+        <>
+          Yes. Grid works with OpenClaw, Claude Code and other local MCP
+          clients. You approve each agent on your phone and can pause or remove
+          it anytime.{' '}
+          <Link href="/agents" color="#1FD9A0" _hover={{ color: '#19B587' }}>
+            Connect your agent
+          </Link>
+        </>
+      ),
+    },
+    {
       q: 'Is Grid free to use?',
       a: (
         <>

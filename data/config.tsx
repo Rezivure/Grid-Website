@@ -55,6 +55,11 @@ const siteConfig = {
         id: 'why-grid',
       },
       {
+        label: 'Agents',
+        href: '/agents',
+        id: 'agents',
+      },
+      {
         label: 'Github',
         href: 'https://github.com/rezivure/Grid-Mobile',
         id: 'github',
