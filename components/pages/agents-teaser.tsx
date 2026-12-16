@@ -8,6 +8,8 @@ import { BRAND, GEIST } from '#components/brand/brand'
 export const AgentsTeaser = () => (
   <Box
     as="section"
+    id="agents"
+    scrollMarginTop="72px"
     bg={BRAND.ink}
     color={BRAND.paper}
     py={{ base: 20, lg: 28 }}

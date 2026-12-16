@@ -8,11 +8,13 @@ import {
   GridItem,
   HStack,
   Heading,
+  Icon,
   Stack,
   Text,
 } from '@chakra-ui/react'
 import { Link } from '@saas-ui/react'
 import Image from 'next/image'
+import { FiArrowDown } from 'react-icons/fi'
 import { BRAND, Eyebrow, GEIST, monoCaps } from '#components/brand/brand'
 import { PhoneMockup } from '#components/brand/phone-mockup'
 import { GithubStars } from '#components/brand/github-stars'
@@ -45,7 +47,7 @@ export const BrandHero = () => {
       <Container
         maxW="container.2xl"
         px={{ base: 6, md: 10 }}
-        pt={{ base: 28, md: 32, lg: 0 }}
+        pt={{ base: 28, md: 32, lg: 24 }}
         pb={{ base: 16, md: 20, lg: 0 }}
         position="relative"
         zIndex={1}
@@ -72,7 +74,7 @@ export const BrandHero = () => {
                 lineHeight="0.95"
                 letterSpacing="-0.04em"
                 textAlign="left"
-                sx={{ fontSize: 'clamp(34px, 8.5vw, 104px)', overflowWrap: 'break-word' }}
+                sx={{ fontSize: 'clamp(34px, min(8.5vw, 10vh), 104px)', overflowWrap: 'break-word' }}
               >
                 <Box as="span" display="block" color={BRAND.paper}>
                   Location sharing
@@ -107,7 +109,9 @@ export const BrandHero = () => {
                     src="/static/images/app-store-badge.svg"
                     alt="Download on the App Store"
                     width={168}
-                    height={56}
+                    height={50}
+                    // The badge file is square with blank space above and below.
+                    style={{ width: 168, height: 50, objectFit: 'cover' }}
                   />
                 </Link>
                 <Link
@@ -124,6 +128,23 @@ export const BrandHero = () => {
                   />
                 </Link>
               </HStack>
+
+              <Link
+                href="#agents"
+                display="inline-flex"
+                alignItems="center"
+                gap={2}
+                color={BRAND.paper}
+                fontFamily={GEIST}
+                fontWeight={500}
+                fontSize="15px"
+                _hover={{ color: BRAND.mint, textDecoration: 'none' }}
+                transition="color 0.15s ease"
+              >
+                <Box as="span" w="7px" h="7px" borderRadius="full" bg={BRAND.mint} flexShrink={0} />
+                New: connect your AI agent
+                <Icon as={FiArrowDown} aria-hidden />
+              </Link>
             </Stack>
           </GridItem>
 
